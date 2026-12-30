@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>ZIORX | تحدي الذكاء</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <nav class="topbar" aria-label="شريط اللعبة">
+        <a class="brand" href="./" aria-label="ZIORX الرئيسية">
+          <span class="brand-z">Z</span>
+          <span>ZIORX</span>
+        </a>
+        <button class="sound-button" id="soundButton" type="button" aria-label="تفعيل الصوت">
+          <span id="soundIcon">♪</span>
+        </button>
+      </nav>
+
+      <section class="screen active" id="startScreen" aria-labelledby="startTitle">
+        <div class="hero">
+          <p class="eyebrow">ZIORX CHALLENGE 01</p>
+          <h1 id="startTitle">اختبر سرعة <span>ذكاءك</span></h1>
+          <p class="intro">10 أسئلة. 15 ثانية لكل سؤال. إجابة واحدة تغيّر النتيجة.</p>
+          <button class="primary-button" id="startButton" type="button">
+            ابدأ التحدي
+            <span aria-hidden="true">←</span>
+          </button>
+        </div>
+
+        <aside class="side-card">
+          <div>
+            <p class="label">هدفك اليوم</p>
+            <strong id="highScore">0</strong>
+            <p class="muted">أفضل نتيجة على هذا الجهاز</p>
+          </div>
+          <div class="rule-grid">
+            <div><strong>10</strong><span>أسئلة</span></div>
+            <div><strong>15ث</strong><span>لكل سؤال</span></div>
+            <div><strong>+100</strong><span>للإجابة</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="screen" id="quizScreen" aria-live="polite">
+        <header class="quiz-header">
+          <div>
+            <p class="label">السؤال <span id="questionNumber">1</span> / <span id="questionTotal">10</span></p>
+            <div class="progress"><span id="progressBar"></span></div>
+          </div>
+          <div class="score-box">
+            <span>النتيجة</span>
+            <strong id="score">0</strong>
+          </div>
+        </header>
+
+        <div class="timer-ring" id="timerRing" style="--progress: 1">
+          <strong id="timer">15</strong>
+          <span>ثانية</span>
+        </div>
+
+        <div class="question-card">
+          <p class="category" id="category">ثقافة عامة</p>
+          <h2 id="questionText">السؤال</h2>
+          <div class="answers" id="answers"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
+        <div class="result-card">
+          <p class="eyebrow">ZIORX CHALLENGE COMPLETE</p>
+          <h1 id="resultTitle">نهاية التحدي</h1>
+          <div class="result-score">
+            <strong id="finalScore">0</strong>
+            <span>نقطة</span>
+          </div>
+          <p id="resultMessage" class="result-message"></p>
+          <div class="result-actions">
+            <button class="primary-button" id="restartButton" type="button">العب مرة ثانية</button>
+            <button class="secondary-button" id="shareButton" type="button">شارك النتيجة</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>
